@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catsvdogs-config
+data:
+  APP_TITLE: "Cats vs Dogs - DevOps ETE"
+  BG_COLOR: "#e8f4ff"

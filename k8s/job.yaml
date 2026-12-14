@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: catsvdogs-warmup
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: warmup
+          image: busybox:1.36
+          command: ["sh", "-c", "echo 'Warm-up job started'; wget -qO- http://catsvdogs:8080/health; echo; wget -qO- http://catsvdogs:8080/api/votes; echo; echo 'Warm-up job finished'"]

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+data:
+  APP_TITLE: {{ .Values.config.appTitle | quote }}
+  BG_COLOR: {{ .Values.config.bgColor | quote }}

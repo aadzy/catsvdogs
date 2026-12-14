@@ -5,7 +5,7 @@ metadata:
   labels:
     app: catsvdogs
 spec:
-  replicas: 2
+  replicas: 4
   selector:
     matchLabels:
       app: catsvdogs
@@ -21,9 +21,14 @@ spec:
     spec:
       containers:
         - name: catsvdogs
-          image: aadharshg003/catsvdogs:v1
+          image: aadharshg003/catsvdogs:v2
           ports:
             - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: catsvdogs-config
+            - secretRef:
+                name: catsvdogs-secret
           resources:
             requests:
               cpu: 100m

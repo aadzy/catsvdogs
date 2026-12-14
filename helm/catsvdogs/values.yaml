@@ -1,0 +1,9 @@
+replicaCount: 3
+image:
+  repository: aadharshg003/catsvdogs
+  tag: v2
+service:
+  port: 8081
+config:
+  appTitle: "Cats vs Dogs - Helm Upgraded"
+  bgColor: "#fff3e0"
