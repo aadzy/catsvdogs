@@ -1,0 +1,25 @@
+services:
+  app:
+    image: aadharshg003/catsvdogs:v1
+    container_name: catsvdogs-app
+    ports:
+      - "3000:3000"
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    depends_on:
+      - mongo
+    restart: unless-stopped
+    networks:
+      - catsnet
+  mongo:
+    image: mongo:7
+    container_name: catsvdogs-mongo
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+    networks:
+      - catsnet
+volumes:
+  mongo_data:
+networks:
+  catsnet:
