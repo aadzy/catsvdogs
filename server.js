@@ -57,8 +57,8 @@ app.get('/', (req, res) => {
   <body style="font-family:sans-serif;text-align:center;background:${BG};padding-top:40px">
     <h1>${TITLE}</h1>
     <p>Version: <b>${VERSION}</b> | Store: <b>${col ? 'mongodb' : 'memory'}</b> | Pod: <b>${process.env.HOSTNAME || 'local'}</b></p>
-    <button style="font-size:22px;margin:10px" onclick="vote('cats')">Vote Cats</button>
-    <button style="font-size:22px;margin:10px" onclick="vote('dogs')">Vote Dogs</button>
+    <button style="font-size:22px;margin:10px" onclick="vote('cats')">Vote for Cats</button>
+    <button style="font-size:22px;margin:10px" onclick="vote('dogs')">Vote for Dogs</button>
     <h2 id="r">Cats: 0 | Dogs: 0</h2>
     <script>
       async function show(d){ document.getElementById('r').innerText = 'Cats: ' + d.cats + ' | Dogs: ' + d.dogs; }

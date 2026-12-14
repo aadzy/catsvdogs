@@ -1,0 +1,54 @@
+name: CI-CD Pipeline
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'k8s/**'
+      - 'helm/**'
+      - 'monitoring/**'
+      - '**.md'
+env:
+  IMAGE: aadharshg003/catsvdogs
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Build application
+        run: npm run build
+      - name: Run tests
+        run: npm test
+  publish:
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log in to Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+      - name: Build Docker image
+        run: docker build --build-arg APP_VERSION=ci-${{ github.run_number }} -t $IMAGE:ci-${{ github.run_number }} -t $IMAGE:latest .
+      - name: Push image
+        run: |
+          docker push $IMAGE:ci-${{ github.run_number }}
+          docker push $IMAGE:latest
+  deploy:
+    needs: publish
+    runs-on: self-hosted
+    steps:
+      - name: Deploy to Kubernetes
+        shell: powershell
+        run: |
+          kubectl set image deployment/catsvdogs catsvdogs=aadharshg003/catsvdogs:ci-${{ github.run_number }}
+          kubectl rollout status deployment/catsvdogs --timeout=180s
+      - name: Verify deployment
+        shell: powershell
+        run: |
+          kubectl get deployments
+          kubectl get pods
+          kubectl get deployment catsvdogs -o jsonpath="{.spec.template.spec.containers[0].image}"
+          try { Invoke-RestMethod http://localhost:8080/health | ConvertTo-Json } catch { Write-Host "health check skipped" }

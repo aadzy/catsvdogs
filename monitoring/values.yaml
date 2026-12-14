@@ -1,0 +1,44 @@
+nodeExporter:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+grafana:
+  adminPassword: admin123
+  service:
+    type: LoadBalancer
+    port: 3001
+prometheus:
+  service:
+    type: LoadBalancer
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+alertmanager:
+  service:
+    type: LoadBalancer
+  config:
+    global:
+      resolve_timeout: 1m
+    route:
+      receiver: "null"
+      group_by: ["alertname"]
+      routes:
+        - receiver: webhook
+          matchers:
+            - app = "catsvdogs"
+          group_wait: 10s
+          group_interval: 30s
+          repeat_interval: 5m
+    receivers:
+      - name: "null"
+      - name: webhook
+        webhook_configs:
+          - url: "http://alert-webhook.monitoring.svc.cluster.local:8080/"
+            send_resolved: true
