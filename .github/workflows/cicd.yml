@@ -41,14 +41,14 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Deploy to Kubernetes
-        shell: powershell
+        shell: cmd
         run: |
           kubectl set image deployment/catsvdogs catsvdogs=aadharshg003/catsvdogs:ci-${{ github.run_number }}
           kubectl rollout status deployment/catsvdogs --timeout=180s
       - name: Verify deployment
-        shell: powershell
+        shell: cmd
         run: |
           kubectl get deployments
           kubectl get pods
           kubectl get deployment catsvdogs -o jsonpath="{.spec.template.spec.containers[0].image}"
-          try { Invoke-RestMethod http://localhost:8080/health | ConvertTo-Json } catch { Write-Host "health check skipped" }
+          curl.exe -s http://localhost:8080/health || echo health check skipped
