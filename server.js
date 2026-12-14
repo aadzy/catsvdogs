@@ -65,7 +65,7 @@ app.get('/', (req, res) => {
       async function vote(c){ show(await (await fetch('/vote/' + c, { method: 'POST' })).json()); }
       fetch('/api/votes').then(r => r.json()).then(show);
     </script>
-  </body></html>`);
+  <p style="margin-top:40px;color:#888">DevOps ETE - Cats vs Dogs</p></body></html>`);
 });
 
 module.exports = app;
